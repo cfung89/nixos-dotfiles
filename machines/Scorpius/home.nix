@@ -1,4 +1,4 @@
-{ config, pkgs, isWSL, ... }:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -38,6 +38,10 @@
 
   home.sessionVariables = {
     LIBVA_DRIVER_NAME = "iHD";
+  };
+
+  home.shellAliases = {
+    ollama = "docker start ollama && docker exec -it ollama ollama run gemma4";
   };
 
   programs.waybar.enable = true;

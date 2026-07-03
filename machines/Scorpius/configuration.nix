@@ -98,6 +98,7 @@
       modesetting.enable = true;
       powerManagement.enable = true;
       open = false;
+      datacenter.enable = false;
       package = config.boot.kernelPackages.nvidiaPackages.stable;
       # Can also set up NVIDIA PRIME (offloading, intense applications only to the GPU)
     };
@@ -136,7 +137,6 @@
   };
 
   environment.systemPackages = with pkgs; [
-    nvidia-container-toolkit
     libreoffice
     xorg.xcursorthemes
   ];

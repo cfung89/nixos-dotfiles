@@ -24,6 +24,10 @@ in
     ../modules/shell.nix
     ../modules/dev.nix
   ];
+  _module.args = {
+    create_symlink = create_symlink;
+    dotfiles = dotfiles;
+  };
 
   home.username = "cyrus";
   home.homeDirectory = "/home/cyrus";
