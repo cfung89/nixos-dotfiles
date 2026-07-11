@@ -13,6 +13,8 @@
     gradle
     jdk21
     python3
+    rustc
+    rustfmt
     valgrind
   ];
 }

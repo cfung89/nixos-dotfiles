@@ -19,6 +19,7 @@ return {
 					html = { "prettier" },
 					go = { "goimports", "gofmt" },
 					xml = { "xmlformatter" },
+					rust = { "rustfmt" },
 				},
 				format_on_save = function(bufnr)
 					-- Disable with a global or buffer-local variable

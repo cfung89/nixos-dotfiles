@@ -95,7 +95,7 @@ return {
 				map("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
 				map("K", function() vim.lsp.buf.hover({ border = "rounded" }) end, "Goto Previous Diagnostic")
 				map("<leader>dd", function() vim.diagnostic.open_float({ border = "rounded" }) end,
-				"Open Diagnostic Window")
+					"Open Diagnostic Window")
 				map("]d", function() vim.diagnostic.jump({ count = 1 }) end, "Goto Next Diagnostic")
 				map("[d", function() vim.diagnostic.jump({ count = -1 }) end, "Goto Previous Diagnostic")
 				map("<C-y>", function() vim.lsp.buf.signature_help() end, "Signature help")
@@ -156,6 +156,9 @@ return {
 				}
 			}
 		}
-		vim.lsp.enable({ "clangd", "lua_ls" })
+		vim.lsp.config.rust_analyzer = {
+			settings = { ["rust-analyzer"] = { rustfmt = { enable = false } } },
+		}
+		vim.lsp.enable({ "rust_analyzer", "clangd", "lua_ls" })
 	end,
 }
