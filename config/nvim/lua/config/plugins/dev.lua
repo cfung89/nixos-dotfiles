@@ -45,7 +45,8 @@ return {
 						interactive = true
 					},
 				},
-				-- editor = { keymaps = { quit = { "q" } } }
+				terminal_settings = { keymaps = { quit = { "<Esc>" } } },
+				editor = { keymaps = { quit = { "<Esc>" } } }
 			})
 		end,
 	},
