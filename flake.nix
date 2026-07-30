@@ -1,18 +1,30 @@
 {
   description = "Multi-host NixOS Configuration";
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-25.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.05";
+      url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, nixos-wsl, ... }@inputs:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      nixos-wsl,
+      ...
+    }@inputs:
     let
-      mkMachine = { hostname, system ? "x86_64-linux", isWSL ? false
-        , extraModules ? [ ] }:
+      mkMachine =
+        {
+          hostname,
+          system ? "x86_64-linux",
+          isWSL ? false,
+          extraModules ? [ ],
+        }:
         nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = { inherit inputs isWSL; };
@@ -28,9 +40,11 @@
                 users.cyrus = import ./machines/${hostname}/home.nix;
               };
             }
-          ] ++ extraModules;
+          ]
+          ++ extraModules;
         };
-    in {
+    in
+    {
       nixosConfigurations = {
         Scorpius = mkMachine { hostname = "Scorpius"; };
         Perseus = mkMachine {

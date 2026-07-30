@@ -107,7 +107,7 @@ in
 
           # Menu and Applications
           "${mod}+d" =
-            "exec ${pkgs.rofi}/bin/rofi -show drun -plugin-path ${pkgs.rofi-calc}/lib/rofi -modi calc -show-icons -monitor DP-2";
+            "exec ${pkgs.rofi}/bin/rofi -show drun -show-icons -monitor DP-2";
           "${mod}+q" = "kill";
 
           # System and display

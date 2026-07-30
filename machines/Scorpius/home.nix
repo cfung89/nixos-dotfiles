@@ -15,9 +15,7 @@
     pkgs.obsidian
     pkgs.signal-desktop
     pkgs.slurp
-    pkgs.rofi-wayland
-    pkgs.rofi-calc
-    pkgs.libqalculate
+    pkgs.rofi
     pkgs.zathura
   ];
 

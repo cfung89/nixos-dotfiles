@@ -31,8 +31,10 @@
   };
 
   # Man
-  documentation.man.enable = true;
-  documentation.man.generateCaches = true;
+  documentation.man = {
+    enable = true;
+    cache.enable = true;
+  };
 
   # SSH
   services.openssh.enable = true;
@@ -66,7 +68,7 @@
       font-awesome
       noto-fonts
       noto-fonts-cjk-sans
-      noto-fonts-emoji
+      noto-fonts-color-emoji
       dejavu_fonts
       nerd-fonts.symbols-only
     ];
