@@ -31,7 +31,7 @@ in
 
   home.username = "cyrus";
   home.homeDirectory = "/home/cyrus";
-  home.stateVersion = "25.05";
+  home.stateVersion = "26.05";
 
   home.sessionVariables = {
     LANG = "en_US.UTF-8";
