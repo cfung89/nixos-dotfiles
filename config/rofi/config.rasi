@@ -2,7 +2,7 @@
 
 
 configuration {
-    modes: "calc,window,run,ssh";
+    modes: "window,run,ssh";
     show-icons: true;
     display-combi: "";
     display-drun:    "";
@@ -38,10 +38,6 @@ configuration {
     kb-select-8: "Control+8";
     kb-select-9: "Control+9";
     kb-select-10: "Control+0";
-
-    calc {
-        calc-command: "echo -n '{result}' | wl-copy";
-    }
 }
 
 * {
