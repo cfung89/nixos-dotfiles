@@ -47,16 +47,16 @@ in
     nrs = "cd ~/nixos-dotfiles/ && ./add && sudo nixos-rebuild switch --flake ~/nixos-dotfiles#${targetHost}";
   };
 
-  home.packages = [
-    pkgs.curl
-    pkgs.fastfetch
-    pkgs.feh
-    pkgs.btop
-    pkgs.neovim
-    pkgs.nodejs
-    pkgs.ripgrep
-    pkgs.tmux
-    pkgs.wl-clipboard
+  home.packages = with pkgs; [
+    curl
+    fastfetch
+    feh
+    btop
+    neovim
+    nodejs
+    ripgrep
+    tmux
+    wl-clipboard
   ];
 
   programs.fzf = {
