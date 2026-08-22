@@ -1,5 +1,12 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
+let
+  dotfiles = "${config.home.homeDirectory}/nixos-dotfiles/config";
+  create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
+  configs = {
+    opencode = "opencode";
+  };
+in
 {
   imports = [
     ../../common/home.nix
@@ -8,15 +15,16 @@
     ../../modules/swayidle.nix
   ];
 
-  home.packages = [
-    pkgs.discord
-    pkgs.ghostty
-    pkgs.grim
-    pkgs.obsidian
-    pkgs.signal-desktop
-    pkgs.slurp
-    pkgs.rofi
-    pkgs.zathura
+  home.packages = with pkgs; [
+    discord
+    ghostty
+    grim
+    obsidian
+    opencode
+    signal-desktop
+    slurp
+    rofi
+    zathura
   ];
 
   programs.chromium = {
@@ -39,8 +47,13 @@
   };
 
   home.shellAliases = {
-    ollama = "docker start ollama && docker exec -it ollama ollama run gemma4";
+    ollama = "docker start ollama";
   };
 
   programs.waybar.enable = true;
+
+  xdg.configFile = builtins.mapAttrs (name: subpath: {
+    source = create_symlink "${dotfiles}/${subpath}";
+    recursive = true;
+  }) configs;
 }

@@ -97,7 +97,8 @@
     nvidia = {
       modesetting.enable = true;
       powerManagement.enable = true;
-      open = false;
+      open = true;
+      nvidiaSettings = true;
       datacenter.enable = false;
       package = config.boot.kernelPackages.nvidiaPackages.stable;
       # Can also set up NVIDIA PRIME (offloading, intense applications only to the GPU)
