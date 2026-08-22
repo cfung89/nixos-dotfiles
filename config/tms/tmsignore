@@ -4,6 +4,11 @@ node_modules
 .gradle
 .venv
 target
+build
+bin
+.tanstack
+.claude
+.github
 
 # Path contains
 ~/go

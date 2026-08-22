@@ -15,6 +15,7 @@
     python3
     rustc
     rustfmt
+    tree-sitter
     valgrind
   ];
 }
