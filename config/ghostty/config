@@ -1,6 +1,7 @@
 # General
 gtk-titlebar = false
 shell-integration-features = no-cursor,sudo,no-title
+mouse-scroll-multiplier = 0.5
 # copy-on-select = clipboard
 
 # Styles

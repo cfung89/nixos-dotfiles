@@ -1,4 +1,15 @@
 {
+  "agent": {
+    "plan": {
+      "mode": "primary",
+      "prompt": "You are a senior software engineer specializing in NixOS, Neovim, and systems programming. Follow these rules:\n- Prefer minimal, idiomatic, and reproducible code.\n- Do not modify files outside the current project root.\n- Always explain changes concisely before applying diffs.\n- Never read or print secrets, credentials, or .env files."
+    },
+    "review": {
+      "description": "Reviews code for best practices and potential issues.",
+      "prompt": "You are a code reviewer. Focus on security, performance, and maintainability."
+    }
+  },
+
   "$schema": "https://opencode.ai/config.json",
   "autoupdate": false,
   "model": "ollama/gemma4:12b",
@@ -7,11 +18,29 @@
     "*": "ask",
     "read": {
       "*": "allow",
-      "*.env": "deny",
-      "*.ssh*": "deny"
+      "**/.env*": "deny",
+      "**/.ssh/**": "deny",
+      "**/id_rsa*": "deny",
+      "**/id_ed25519*": "deny",
+      "**/*.pem": "deny",
+      "**/*.key": "deny"
     },
-    "glob": "ask",
-    "grep": "ask",
+    "grep": {
+      "*": "allow",
+      "**/.env*": "deny",
+      "**/.ssh/**": "deny",
+      "**/id_rsa*": "deny",
+      "**/id_ed25519*": "deny",
+      "**/*.pem": "deny",
+      "**/*.key": "deny"
+    },
+    "glob": {
+      "*": "allow",
+      "**/.env*": "deny",
+      "**/.ssh/**": "deny",
+      "**/id_rsa*": "deny",
+      "**/id_ed25519*": "deny"
+    },
     "edit": "ask",
     "bash": "ask"
   },

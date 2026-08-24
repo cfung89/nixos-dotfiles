@@ -8,3 +8,8 @@ require('lazy').setup({
 	change_detection = { notify = false },
 	checker = { enabled = true, notify = false }
 })
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { '<filetype>' },
+  callback = function() vim.treesitter.start() end,
+})
