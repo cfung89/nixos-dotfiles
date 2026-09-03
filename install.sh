@@ -56,6 +56,6 @@ git clone https://github.com/rose-pine/tmux.git rose-pine-tmux || true
 target_host="$HOSTNAME"
 if [ -n "$target_host" ]; then
     cd ~/nixos-dotfiles/
-    ./add
+    ./add.sh
     nixos-rebuild switch --flake ~/nixos-dotfiles#${target_host}
 fi
