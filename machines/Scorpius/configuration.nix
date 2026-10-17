@@ -43,6 +43,23 @@
     networkmanager = {
       enable = true;
       wifi.powersave = false;
+      unmanaged = [ "interface-name:wlp0s20f3" ];
+      ensureProfiles.profiles = {
+        "Universe" = {
+          connection = {
+            id = "Universe";
+            type = "wifi";
+            interface-name = "wlp6s0f0";
+            autoconnect = true;
+          };
+          wifi = {
+            ssid = "Universe";
+            mode = "infrastructure";
+            band = "a";
+            powersave = 2;
+          };
+        };
+      };
     };
   };
 

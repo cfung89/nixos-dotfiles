@@ -26,8 +26,20 @@
       "input"
       "seat"
       "docker"
+      "podman"
     ];
-    packages = with pkgs; [ tree ];
+    subUidRanges = [
+      {
+        startUid = 100000;
+        count = 65536;
+      }
+    ];
+    subGidRanges = [
+      {
+        startGid = 100000;
+        count = 65536;
+      }
+    ];
   };
 
   # Man
@@ -51,6 +63,7 @@
 
   # Docker
   virtualisation.docker.enable = true;
+  virtualisation.podman.enable = true;
 
   environment.systemPackages = with pkgs; [
     vim
@@ -59,8 +72,10 @@
     adwaita-icon-theme
     man-pages
     man-pages-posix
+    tree
     zip
     unzip
+    distrobox
   ];
 
   fonts = {

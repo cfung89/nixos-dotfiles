@@ -9,6 +9,7 @@ let
   dotfiles = "${config.home.homeDirectory}/nixos-dotfiles/config";
   create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
   configs = {
+    distrobox = "distrobox";
     vim = "vim";
     nvim = "nvim";
     tms = "tms";
