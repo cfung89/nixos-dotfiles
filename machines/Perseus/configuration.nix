@@ -12,8 +12,11 @@
   # Display/xserver
   services.xserver.enable = false;
 
-  wsl.enable = true;
-  wsl.defaultUser = "cyrus";
+  wsl = {
+    enable = true;
+    defaultUser = "cyrus";
+    wslConf.interop.appendWindowsPath = false;
+  };
 
   boot.loader = {
     grub.enable = false;

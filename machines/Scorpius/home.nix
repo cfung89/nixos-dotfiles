@@ -22,6 +22,7 @@ in
     obsidian
     opencode
     signal-desktop
+    slack
     slurp
     rofi
     zathura

@@ -45,8 +45,8 @@ in
   };
 
   home.shellAliases = {
-    nrs = "cd ~/nixos-dotfiles/ && ./add.sh && sudo nixos-rebuild switch --flake ~/nixos-dotfiles#${targetHost} && cd -";
-    nadd = "cd ~/nixos-dotfiles/ && ./add.sh && cd -";
+    nrs = "cd ~/nixos-dotfiles/ && ./add.sh && sudo nixos-rebuild switch --flake ~/nixos-dotfiles#${targetHost}; cd -";
+    nadd = "cd ~/nixos-dotfiles/ && ./add.sh; cd -";
   };
 
   home.packages = with pkgs; [
@@ -59,6 +59,19 @@ in
     ripgrep
     tmux
     wl-clipboard
+
+    (texliveSmall.withPackages (ps: with ps; [
+      ieeetran
+      cite
+      amsmath
+      amsfonts
+      algorithms
+      graphics
+      xcolor
+      latexmk
+      courier
+      helvetic
+    ]))
   ];
 
   programs.fzf = {

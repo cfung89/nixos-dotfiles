@@ -27,6 +27,8 @@
       "seat"
       "docker"
       "podman"
+      "dialout"
+      "plugdev"
     ];
     subUidRanges = [
       {
@@ -64,6 +66,12 @@
   # Docker
   virtualisation.docker.enable = true;
   virtualisation.podman.enable = true;
+
+  # Grant non-root access to certain packages
+  services.udev.packages = [
+    pkgs.openocd
+    pkgs.stlink
+  ];
 
   environment.systemPackages = with pkgs; [
     vim

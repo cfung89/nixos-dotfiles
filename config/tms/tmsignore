@@ -9,6 +9,9 @@ bin
 .tanstack
 .claude
 .github
+.cache
+.local
+.platformio
 
 # Path contains
 ~/go
