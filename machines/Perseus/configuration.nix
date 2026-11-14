@@ -16,6 +16,7 @@
     enable = true;
     defaultUser = "cyrus";
     wslConf.interop.appendWindowsPath = false;
+    usbip.enable = true;
   };
 
   boot.loader = {
