@@ -83,7 +83,6 @@
     tree
     zip
     unzip
-    distrobox
   ];
 
   fonts = {
