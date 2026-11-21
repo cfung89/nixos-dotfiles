@@ -36,5 +36,7 @@ set.signcolumn = "yes:1"
 
 vim.o.winborder = "rounded"
 
+set.modeline = false
+
 vim.cmd([[autocmd FileType * set formatoptions-=ro]])
 vim.cmd("set mouse=a")
