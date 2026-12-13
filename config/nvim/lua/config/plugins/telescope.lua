@@ -29,11 +29,11 @@ return {
 					no_ignore = false,
 				})
 			end)
-			vim.keymap.set("n", "<leader>fo", function()
+			vim.keymap.set("n", "<leader>nf", function()
 				builtin.find_files({
 					cwd = os.getenv("HOME") .. "/Documents",
 					hidden = true,
-					no_ignore = false,
+					no_ignore = true,
 				})
 			end)
 			vim.keymap.set("n", "<leader>fc", function()
