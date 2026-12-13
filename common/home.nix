@@ -80,7 +80,12 @@ in
 
   programs.git = {
     enable = true;
-    settings.init.defaultBranch = "main";
+    settings = {
+      init.defaultBranch = "main";
+      pull.rebase = false;
+      gpg.format = "ssh";
+      commit.gpgsign = true;
+    };
   };
 
   xdg.configFile = builtins.mapAttrs (name: subpath: {
