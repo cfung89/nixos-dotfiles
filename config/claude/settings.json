@@ -4,15 +4,14 @@
     "defaultMode": "default",
     "disableAutoMode": "disable",
     "disableBypassPermissionsMode": "disable",
-    "allow": [
-      "Read(./**)"
-    ],
+    "allow": ["Read(./**)"],
     "deny": [
       "Bash(*)",
       "Read(../**)",
       "Read(./.env)",
       "Read(./.env.*)",
       "Read(./secrets/**)"
-    ]
+    ],
+    "ask": ["Edit(*)", "Write(*)"]
   }
 }

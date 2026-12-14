@@ -32,7 +32,7 @@ return {
 			vim.keymap.set("n", "<leader>nf", function()
 				builtin.find_files({
 					cwd = os.getenv("HOME") .. "/Documents",
-					hidden = true,
+					hidden = false,
 					no_ignore = true,
 				})
 			end)
