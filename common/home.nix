@@ -9,6 +9,7 @@ let
   dotfiles = "${config.home.homeDirectory}/nixos-dotfiles/config";
   create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
   configs = {
+    claude = "claude";
     vim = "vim";
     nvim = "nvim";
     tms = "tms";
@@ -41,6 +42,7 @@ in
     PAGER = "less -FirSwX";
     SSH_ASKPASS = "";
     NIX_SHELL_PRESERVE_PROMPT = "1";
+    CLAUDE_CONFIG_DIR = "$HOME/.config/claude";
   };
 
   home.shellAliases = {
@@ -59,19 +61,23 @@ in
     tmux
     wl-clipboard
 
-    (texliveSmall.withPackages (ps: with ps; [
-      ieeetran
-      cite
-      amsmath
-      amsfonts
-      algorithms
-      graphics
-      xcolor
-      latexmk
-      courier
-      helvetic
-    ]))
+    (texliveSmall.withPackages (
+      ps: with ps; [
+        ieeetran
+        cite
+        amsmath
+        amsfonts
+        algorithms
+        graphics
+        xcolor
+        latexmk
+        courier
+        helvetic
+      ]
+    ))
   ];
+
+  programs.bash.enable = true;
 
   programs.fzf = {
     enable = true;
@@ -86,6 +92,10 @@ in
       gpg.format = "ssh";
       commit.gpgsign = true;
     };
+  };
+
+  programs.claude-code = {
+    enable = true;
   };
 
   xdg.configFile = builtins.mapAttrs (name: subpath: {

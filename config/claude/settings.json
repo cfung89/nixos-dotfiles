@@ -1,0 +1,23 @@
+{
+  "theme": "dark",
+  "permissions": {
+    "defaultMode": "default",
+    "disableAutoMode": "disable",
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Bash(*)",
+      "Read(../**)",
+      "Read(~/**)",
+      "Read(//**)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)"
+    ],
+    "ask": [
+      "Edit(*)",
+      "Write(*)",
+      "MultiEdit(*)",
+      "NotebookEdit(*)"
+    ]
+  }
+}
