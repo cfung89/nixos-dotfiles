@@ -54,6 +54,7 @@ in
     curl
     fastfetch
     feh
+    htop
     btop
     neovim
     nodejs
